@@ -1,33 +1,14 @@
-from calculator import calculator
-from grade_checker import check_grade
-from temperature_converter import convert_temperature
-from number_game import play_game
+def check_grade():
+    print("\n--- Grade Checker ---")
+    try:
+        score = float(input("Enter score (0-100): "))
+    except ValueError:
+        print("Invalid score. Please enter a number.")
+        return
 
-
-def main():
-    while True:
-        print("\n===== STUDENT TOOLKIT =====")
-        print("1. Calculator")
-        print("2. Grade Checker")
-        print("3. Temperature Converter")
-        print("4. Number Guessing Game")
-        print("5. Exit")
-        choice = input("Choose an option: ")
-
-        if choice == "1":
-            calculator()
-        elif choice == "2":
-            check_grade()
-        elif choice == "3":
-            convert_temperature()
-        elif choice == "4":
-            play_game()
-        elif choice == "5":
-            print("Goodbye!")
-            break
-        else:
-            print("Invalid choice. Try again.")
-
-
-if __name__ == "__main__":
-    main()
+    if score < 0 or score > 100:
+        print("Score must be between 0 and 100.")
+    elif score >= 75:
+        print("Passed")
+    else:
+        print("Failed")
